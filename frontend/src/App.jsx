@@ -67,7 +67,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "${API_URL}/api/polls",
+        `${API_URL}/api/polls`,
         {
           method: "POST",
           headers: {
