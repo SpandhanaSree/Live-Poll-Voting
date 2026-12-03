@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./style.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 function App() {
   const [question, setQuestion] = useState("");
@@ -66,7 +67,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/polls",
+        "${API_URL}/api/polls",
         {
           method: "POST",
           headers: {
@@ -101,7 +102,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/polls/${poll.id}/vote`,
+        `${API_URL}/api/polls/${poll.id}/vote`,
         {
           method: "POST",
           headers: {
@@ -135,7 +136,7 @@ function App() {
   const loadSharedPoll = async () => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/polls/${sharedPollId}`
+        `${API_URL}/api/polls/${sharedPollId}`
       );
 
       if (!response.ok) {
@@ -169,7 +170,7 @@ function App() {
   const fetchResults = async () => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/polls/${poll.id}`
+        `${API_URL}/api/polls/${poll.id}`
       );
 
       if (!response.ok) return;
