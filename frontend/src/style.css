@@ -1,0 +1,289 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #e8ece7;
+  background: #111714;
+  font-synthesis: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top left, #26352b 0%, transparent 38%),
+    #111714;
+  color: #e8ece7;
+  padding: 1px 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(100% - 36px, 680px);
+  margin: 65px auto;
+  padding: 38px;
+  background: #1b241f;
+  border: 1px solid #344239;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  color: #edf2eb;
+}
+
+h2 {
+  margin: 0 0 22px;
+  color: #e8ece7;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.app > p {
+  margin: 0 0 32px;
+  color: #a4b0a6;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+label {
+  margin-top: 5px;
+  color: #c6d0c6;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  color: #edf2eb;
+  background: #131b16;
+  border: 1px solid #39473d;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #758277;
+}
+
+input:focus {
+  border-color: #91aa8e;
+  box-shadow: 0 0 0 3px rgba(145, 170, 142, 0.12);
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option-row button {
+  flex-shrink: 0;
+}
+
+button {
+  padding: 12px 17px;
+  color: #edf2eb;
+  background: #46574a;
+  border: 1px solid #586d5b;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #586e5a;
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+form > button[type="button"] {
+  align-self: flex-start;
+  color: #c3d3bd;
+  background: transparent;
+  border: 1px dashed #566957;
+}
+
+form > button[type="button"]:hover:not(:disabled) {
+  background: #26352b;
+}
+
+form > button[type="submit"] {
+  margin-top: 8px;
+  padding: 14px;
+  color: #18221a;
+  background: #a6bd9d;
+  border: none;
+  font-size: 14px;
+}
+
+form > button[type="submit"]:hover {
+  background: #b9cdae;
+}
+
+.poll-section {
+  margin-top: 35px;
+  padding: 25px;
+  background: #151e18;
+  border: 1px solid #354439;
+  border-radius: 16px;
+}
+
+.poll-section > button {
+  margin-bottom: 20px;
+  color: #d6e1d0;
+  background: #29382d;
+  border-color: #536652;
+}
+
+.poll-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 15px;
+  background: #202b23;
+  border: 1px solid #354439;
+  border-radius: 12px;
+}
+
+.poll-option > span {
+  min-width: 0;
+  color: #e2e9df;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.poll-option > button {
+  padding: 9px 17px;
+  color: #19241b;
+  background: #a6bd9d;
+  border: none;
+}
+
+.poll-option > button:hover:not(:disabled) {
+  background: #b9cdae;
+}
+
+.result-section {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.result-section p {
+  margin: 0 0 9px;
+  color: #b9c6b8;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: #344239;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #829b7b, #b4c9a5);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.poll-section > p {
+  margin: 20px 0 0;
+  padding: 12px;
+  color: #c4d5b9;
+  background: #29382d;
+  border-radius: 9px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.error {
+  margin: 12px 0;
+  color: #e9a49a;
+  font-size: 13px;
+}
+
+button:focus-visible {
+  outline: 3px solid #b4c9a5;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    width: calc(100% - 28px);
+    margin: 24px auto;
+    padding: 23px 18px;
+    border-radius: 16px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .poll-section {
+    padding: 17px;
+  }
+
+  .option-row {
+    gap: 7px;
+  }
+
+  .option-row button {
+    padding: 11px 10px;
+  }
+}
+
+html {
+  overscroll-behavior-y: none;
+}
